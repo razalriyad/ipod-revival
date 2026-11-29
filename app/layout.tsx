@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "iPod Revival",
   description: "A tactile music player for the modern web.",
   applicationName: "iPod Revival",
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/icon.svg", apple: "/icon.svg" },
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "iPod Revival" },
   formatDetection: { telephone: false },
 };
