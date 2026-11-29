@@ -119,7 +119,7 @@ export default function Home() {
 
   const togglePlayback = useCallback(async () => {
     const audio = audioRef.current;
-    if (!audio || !currentTrack) return;
+    if (!audio || !currentTrack) { setScreen("sources"); setStatus("ADD MUSIC FIRST"); return; }
     if (audio.paused) {
       try { await audio.play(); setPlaying(true); setStatus("PLAYING"); }
       catch { setStatus("TAP TO PLAY"); }
@@ -127,7 +127,7 @@ export default function Home() {
   }, [currentTrack]);
 
   const stepTrack = useCallback((direction: number) => {
-    if (!tracks.length) return;
+    if (!tracks.length) { setScreen("sources"); setStatus("ADD MUSIC FIRST"); return; }
     const index = Math.max(0, tracks.findIndex(track => track.id === currentId));
     const next = shuffle ? Math.floor(Math.random() * tracks.length) : (index + direction + tracks.length) % tracks.length;
     void playTrack(tracks[next]);
@@ -160,6 +160,7 @@ export default function Home() {
     if (screen === "settings" && selected === 1) setRepeat(value => !value);
   };
   const wheelPointer = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("button")) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - (rect.left + rect.width / 2);
     const y = event.clientY - (rect.top + rect.height / 2);
@@ -197,7 +198,7 @@ export default function Home() {
         </div>
       </section>
       <input ref={fileRef} className="visually-hidden" type="file" accept="audio/*,.flac,.mp3,.wav,.m4a,.aac,.ogg,.opus" multiple onChange={handleFiles} />
-      <input ref={folderRef} className="visually-hidden" type="file" accept="audio/*,.flac,.mp3,.wav,.m4a,.aac,.ogg,.opus" multiple onChange={handleFiles} webkitdirectory="" />
+      <input ref={element => { if (element) { element.setAttribute("webkitdirectory", ""); folderRef.current = element; } else { folderRef.current = null; } }} className="visually-hidden" type="file" accept="audio/*,.flac,.mp3,.wav,.m4a,.aac,.ogg,.opus" multiple onChange={handleFiles} />
       <audio ref={audioRef} preload="metadata" onTimeUpdate={event => setCurrentTime(event.currentTarget.currentTime)} onLoadedMetadata={event => setDuration(event.currentTarget.duration || 0)} onEnded={() => { if (repeat) { if (audioRef.current) { audioRef.current.currentTime = 0; void audioRef.current.play(); } } else stepTrack(1); }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       {error && <div className="toast" role="status">{error}<button onClick={() => setError("")}>×</button></div>}
     </main>
