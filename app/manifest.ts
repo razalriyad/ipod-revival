@@ -6,6 +6,6 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "A tactile music player for the modern web.",
     start_url: "/", scope: "/", display: "standalone", orientation: "any",
     background_color: "#111210", theme_color: "#111210",
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }],
+    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }],
   };
 }
