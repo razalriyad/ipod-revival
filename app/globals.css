@@ -57,3 +57,28 @@ html:has(.player-stage),body:has(.player-stage){width:100%;height:100%;min-heigh
 .player-device .screen-menu::-webkit-scrollbar{display:none}
 .player-device .screen-menu .screen-heading{position:sticky;top:0;z-index:1;background:linear-gradient(145deg,#e7e3ee,#d4cddd)}
 .player-device .screen-menu .menu-row{flex:0 0 auto}
+
+/* Music library actions and clean, symbol-free playback controls */
+.heading-action{border:1px solid #8975aa;background:rgba(112,90,156,.12);color:#594879;padding:4px 7px;font:7px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer}
+.heading-action:active,.mini-action:active,.source-row:active{transform:translateY(1px)}
+.empty-record{width:48px;height:48px;border:1px solid #8d7ca8;border-radius:50%;position:relative;margin:0 0 5px;background:repeating-radial-gradient(circle,#a99bbd 0 1px,#ddd7e7 2px 5px)}
+.empty-record:after{content:"";position:absolute;inset:18px;border-radius:50%;background:#776493;border:1px solid #eee8f7}
+.empty-state .mini-action{min-width:145px}
+.secondary-action{background:transparent;color:#706184;border-color:#b8aec6}
+.source-icon{display:grid;place-items:center;flex:0 0 26px;height:26px;border:1px solid #9d90b0;border-radius:50%;font:15px 'DM Sans',sans-serif;color:#66518c}
+.source-icon.source-folder{border-radius:4px;font:6px 'DM Mono',monospace;letter-spacing:0}
+.source-chevron{font-size:16px}
+.library-summary{margin:14px 10px 2px;padding:10px;border:1px solid rgba(75,60,100,.2);display:flex;flex-direction:column;gap:5px;color:#55446f}
+.library-summary b{font:7px 'DM Mono',monospace;letter-spacing:.08em}
+.library-summary small{font:8px 'DM Sans',sans-serif;color:#746b7f}
+.transport button{display:grid;place-items:center;width:32px;height:32px;border:1px solid transparent;border-radius:50%;padding:0;color:#55446f;background:transparent;cursor:pointer}
+.transport button:focus-visible,.wheel-label:focus-visible,.heading-action:focus-visible,.mini-action:focus-visible,.source-row:focus-visible{outline:2px solid #8065b0;outline-offset:2px}
+.transport button:hover{background:rgba(112,90,156,.12);border-color:rgba(112,90,156,.28)}
+.transport .play-button{width:34px;height:34px;background:#705a9c;color:white;border:0}
+.transport .play-button:hover{background:#5e4789}
+.wheel-label{border:0;background:transparent;padding:5px 3px;font:600 7px 'DM Mono',monospace;letter-spacing:.04em}
+.wheel-prev,.wheel-next{color:#5a5362}
+.wheel-play{color:#55446f}
+.device-brand{font:6px 'DM Mono',monospace;letter-spacing:.08em}
+.art-disc span{display:block;width:8px;height:8px;border-radius:50%;background:#eee8ff}
+@media(max-height:650px){.empty-state{gap:4px;padding:7px}.empty-record{width:38px;height:38px}.empty-record:after{inset:14px}.library-summary{margin-top:7px;padding:7px}}
