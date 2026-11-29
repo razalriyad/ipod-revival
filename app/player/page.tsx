@@ -161,14 +161,11 @@ export default function Home() {
   };
 
   return (
-    <main className="stage">
-      <div className="ambient ambient-one" /><div className="ambient ambient-two" />
-      <header className="topbar"><a className="wordmark" href="#" onClick={event => { event.preventDefault(); goBack(); }}>IPOD<span>REVIVAL</span></a><div className="top-meta"><span className="live-dot" /> LOCAL PLAYER <span className="top-divider">/</span> BUILD 0.1</div></header>
-      <section className="composition">
-        <div className="intro"><p className="eyebrow">A LITTLE MUSIC MACHINE</p><h1>Music,<br /><em>reimagined.</em></h1><p className="intro-copy">A tactile little return to the way music used to feel. Load your library, find a track, and get lost in it.</p><div className="intro-foot"><span>01 / THE CLASSIC</span><span>MADE FOR THE WEB</span></div></div>
-        <div className="device-wrap">
+    <main className="player-stage">
+      <section className="player-viewport">
+        <div className="device-wrap player-device-wrap">
           <div className="device-shadow" />
-          <div className="device">
+          <div className="device player-device">
             <div className="device-top"><span className="device-mark">iPod</span><span className="device-gen">CLASSIC · DIGITAL MUSIC PLAYER</span></div>
             <div className="screen-frame"><div className="screen-glass">
               <div className="screen-status"><span>{currentTrack ? "NOW PLAYING" : "iPod"} </span><span className="battery"><i /></span></div>
@@ -185,10 +182,8 @@ export default function Home() {
             <div className="wheel-zone"><div className="click-wheel" onPointerUp={wheelPointer} role="group" aria-label="Click wheel controls"><span className="wheel-label wheel-menu" onClick={goBack}>MENU</span><span className="wheel-label wheel-prev" onClick={() => stepTrack(-1)}>◀◀</span><span className="wheel-label wheel-next" onClick={() => stepTrack(1)}>▶▶</span><span className="wheel-label wheel-play" onClick={() => void togglePlayback()}>▶Ⅱ</span><button className="wheel-center" onClick={selectAction} aria-label="Select"><span /></button><div className="wheel-glint" style={{ transform: `rotate(${wheelAngle}deg)` }} /></div></div>
             <div className="device-bottom"><span>Designed for the joy of listening.</span><span></span></div>
           </div>
-          <div className="device-caption"><span>FIG. 01</span><span>THE CLASSIC PLAYER</span><span>01 / 01</span></div>
         </div>
       </section>
-      <footer className="page-footer"><span>YOUR MUSIC. YOUR LITTLE WORLD.</span><span>LOCAL FIRST · ONLINE SOURCES IN DEVELOPMENT</span></footer>
       <input ref={fileRef} className="visually-hidden" type="file" accept="audio/*,.flac,.mp3,.wav,.m4a,.aac,.ogg,.opus" multiple onChange={handleFiles} />
       <audio ref={audioRef} preload="metadata" onTimeUpdate={event => setCurrentTime(event.currentTarget.currentTime)} onLoadedMetadata={event => setDuration(event.currentTarget.duration || 0)} onEnded={() => { if (repeat) { if (audioRef.current) { audioRef.current.currentTime = 0; void audioRef.current.play(); } } else stepTrack(1); }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       {error && <div className="toast" role="status">{error}<button onClick={() => setError("")}>×</button></div>}
