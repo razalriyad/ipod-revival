@@ -10,7 +10,7 @@
 .landing-intro .intro-copy{max-width:360px;color:#aaa4b4;font-size:14px;line-height:1.8;margin:28px 0 40px}
 .landing-visual{display:flex;flex-direction:column;align-items:center;position:relative;width:100%;max-width:390px;margin:auto}
 .ipod-art{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 35px rgba(0,0,0,.5));user-select:none;-webkit-user-drag:none}
-.ipod-enter{position:absolute;left:50%;top:76.4%;transform:translate(-50%,-50%);width:21%;aspect-ratio:1;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:2;display:grid;place-items:center}
+.ipod-enter{position:absolute;left:50%;top:72.1%;transform:translate(-50%,-50%);width:21%;aspect-ratio:1;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:2;display:grid;place-items:center}
 .ipod-enter:focus-visible{outline:2px solid #cbbaff;outline-offset:5px}
 .ipod-enter:after{content:"";width:34%;height:34%;border-radius:50%;border:1px solid rgba(255,255,255,.0);transition:all .2s}
 .ipod-enter:hover:after,.ipod-enter:focus-visible:after{border-color:rgba(255,255,255,.7);box-shadow:0 0 22px rgba(185,160,255,.45);background:rgba(185,160,255,.13)}
